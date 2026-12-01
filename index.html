@@ -1,14 +1,294 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tuhin Acharjee | Computer Vision &amp; AI Systems Engineer</title><meta name="description" content="C++ and Python engineer building production vision systems, optimizing NVIDIA Jetson inference, and developing durable AI workflows."><meta property="og:title" content="Tuhin Acharjee | Computer Vision &amp; AI Systems"><meta property="og:description" content="Production vision. Hardware-aware inference. AI systems."><meta property="og:type" content="website"><meta property="og:url" content="https://tuhin-07.github.io/"><meta name="theme-color" content="#101719"><link rel="canonical" href="https://tuhin-07.github.io/"><link rel="stylesheet" href="styles.css"><link rel="manifest" href="site.webmanifest"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#main">TA <span>/ engineering</span></a><div class="nav-links"><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="resume-link" href="Tuhin_Acharjee_Resume.pdf">Resume <small>PDF</small></a></div></nav></header>
-<main id="main"><section class="wrap hero"><div><p class="eyebrow">Tuhin Acharjee &middot; Pune, India</p><h1>Vision models.<br>Real hardware.<br><em>Working systems.</em></h1><p class="intro">I'm a Computer Vision &amp; AI Systems Engineer. I build production vision pipelines, optimize inference on NVIDIA Jetson, and connect models to the systems that use them.</p><div class="actions"><a class="button" href="#work">Explore my work</a><a href="mailto:tuhinacharjee91@gmail.com">Get in touch</a></div><p class="note">C++ at Adagrad AI &middot; Python in industrial robotics<br>3.5+ years across vision and automation</p></div><aside class="system" aria-label="Conceptual Jetson execution architecture"><p class="eyebrow">Engineering focus / Jetson</p><h2>A pipeline is<br>more than a model.</h2><div class="node"><small>Video input</small><strong>1080p camera streams</strong></div><div class="connector"></div><div class="accelerators"><div><strong>VIC</strong><p>Supported image processing</p></div><div class="gpu"><strong>GPU</strong><p>Prioritized inference &amp; graph reuse</p></div><div><strong>DLA</strong><p>Compatible ResNet inference</p></div></div><div class="connector"></div><div class="node"><small>Application output</small><strong>Tracks, counts &amp; analytics events</strong></div><p class="note">Conceptual execution responsibilities, not a measured trace.</p></aside></section>
-<div class="wrap proof"><div><strong>25 FPS</strong><p>per camera &middot; 1080p input on Jetson</p></div><div><strong>POC to production</strong><p>PeopleTrack product ownership</p></div><div><strong>Model to system</strong><p>Training, inference &amp; integration</p></div></div>
-<section class="wrap section" id="work"><div class="section-head"><div><p class="eyebrow">Selected engineering work</p><h2>What I've built.<br>How it works.</h2></div><p>Implementation decisions, deployment constraints, and the systems around the models.</p></div>
-<article class="case"><div class="meta"><span>Production &middot; Adagrad AI</span><p>C++ / DeepStream / Jetson</p></div><div><h3>PeopleTrack</h3><p class="lead">From a new product concept to a client-approved POC and production deployment.</p><p>I owned the vision implementation and collaborated with one frontend developer on the product interface. My production vision work includes people detection, tracking, entry/exit counting and analytics-event generation.</p><div class="columns"><div><h4>Ownership</h4><p>Architecture, implementation, client demonstration and deployment.</p></div><div><h4>Execution</h4><p>Multi-stream inference optimized for real-time operation on Jetson.</p></div></div><details><summary>Engineering details</summary><p>Adapted and combined tracking approaches for application requirements. Improved image acquisition in dark and overexposed conditions to provide more reliable downstream inputs.</p></details></div></article>
-<article class="case"><div class="meta"><span>Production &middot; Adagrad AI</span><p>C++ / TensorRT / CUDA APIs</p></div><div><h3>Making concurrent inference work on Jetson</h3><p class="lead">Prioritize the workload that needs to stay real-time, while coordinating other models on the same device.</p><p>I modified NVIDIA DeepStream's <code>nvinfer</code> source to reuse CUDA Graphs and prioritize latency-sensitive inference. The optimized video analytics pipeline achieved 25 FPS per camera with 1080p input.</p><div class="columns"><div><h4>Use the right accelerator</h4><p>Deployed ResNet models on DLA and moved supported image-processing operations to VIC to reduce GPU utilization.</p></div><div><h4>Inspect the bottleneck</h4><p>Used Nsight Systems and Nsight Compute to investigate execution overhead and pipeline behavior.</p></div></div><details><summary>Engineering details</summary><p>Reworked secondary-model reinference conditions around application requirements. Graph reuse, inference prioritization and accelerator assignment address different parts of execution. The FPS figure is a per-camera pipeline result, not an individual model latency or a guarantee for every Jetson device.</p></details></div></article>
-<article class="case"><div class="meta"><span>Production &middot; Rosa Technology</span><p>Python / OpenCV / TensorFlow</p></div><div><h3>Vision-guided robotic rebar testing</h3><p class="lead">Connect visual inspection with robotic handling across an industrial test sequence.</p><p>I developed CNN-based rebar localization, elongation measurement and breakage detection, integrating client-defined quality rules with Python vision software. I also programmed robotic-arm pick-and-place operations and automated rebar handling.</p><details><summary>Engineering details</summary><p>The work joined perception and physical operation: locating rebar, measuring its behavior during testing, detecting breakage and coordinating handling across test sequences. The system automated a previously manual workflow.</p></details></div></article>
-<article class="case"><div class="meta"><span class="accent">Independent project &middot; In development</span><p>Python / FastAPI / Temporal</p></div><div><h3>AI Engineering Platform</h3><p class="lead">Separate what an agent executes, what a tool is allowed to do, and how the outcome is evaluated.</p><p>I'm developing a self-hosted platform with typed contracts, durable DAG workflows, persisted execution budgets and signed tool grants. Retrieval and evaluation are explicit components of the system.</p><div class="platform"><div><h4>CaseFile</h4><p>Workflow execution, bounded activities, idempotency and recovery.</p></div><div><h4>Doorman</h4><p>Scoped authorization and signed grants checked at tool dispatch.</p></div><div><h4>GroundTruth</h4><p>Execution traces, retrieval metrics and experiment comparisons.</p></div></div><details><summary>Implementation and current scope</summary><p>Implemented Temporal orchestration, transactional-outbox dispatch, persisted usage reservations, deadlines and cancellation. Local retrieval uses embeddings and a cross-encoder; evaluation utilities include reciprocal-rank fusion, paired-bootstrap comparisons and threshold-based gates. This is an independent project under active development, not a fully operated production platform.</p></details><a class="repo" href="https://github.com/tuhin-07/AI-Engineering-Platform" target="_blank" rel="noopener noreferrer">Explore the repository</a></div></article></section>
-<section class="band section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Engineering practice</p><h2>Train. Measure.<br>Integrate. Deploy.</h2></div><p>Model quality and runtime behavior have to make sense together.</p></div><div class="practice"><div><h3>Model development</h3><p>Trained and evaluated TinyViT, ResNet-50 and RF-DETR, balancing precision, recall, inference latency and computational requirements. Fine-tuned a Qwen-family vision-language model for fallen-object, fire and smoke detection.</p></div><div><h3>Application intelligence</h3><p>Built a custom vehicle-direction plugin to reduce wrong-direction false positives. Integrated MiVOLO-based age and gender estimation, and InsightFace embedding retrieval with FastAPI, PostgreSQL and pgvector.</p></div><div><h3>Systems integration</h3><p>Work across inference components, backend services and device constraints. Use profiling and application requirements to decide where and when work should execute.</p></div></div></div></section>
-<section class="wrap section" id="experience"><p class="eyebrow">Experience</p><h2>A foundation in<br>software and vision.</h2><div class="job"><div><h3>Computer Vision Engineer</h3><p>Adagrad AI &middot; Pune, India</p></div><time>Nov 2025 - Present</time><p>C++ vision systems, production video analytics, Jetson inference optimization, model development and product delivery.</p></div><div class="job"><div><h3>Software Development Engineer</h3><p>Rosa Technology &middot; Jamshedpur, India</p></div><time>Mar 2023 - Oct 2025</time><p>Python-based industrial robotic vision, automated rebar testing, CNN inspection and robotic-arm integration.</p></div><div class="education"><p class="eyebrow">Education</p><p><strong>B.Tech in Computer Science and Engineering</strong><br>RVS College of Engineering and Technology &middot; 2019-2023 &middot; CGPA 8.5/10</p></div></section>
-<section class="wrap toolkit"><p class="eyebrow">Technical toolkit</p><h2>Tools behind the work.</h2><dl><div><dt>Languages</dt><dd>C++ &middot; Python</dd></div><div><dt>Vision &amp; learning</dt><dd>OpenCV &middot; PyTorch &middot; TensorFlow &middot; Hugging Face Transformers</dd></div><div><dt>Edge &amp; inference</dt><dd>DeepStream &middot; TensorRT &middot; CUDA APIs &amp; Graphs &middot; Jetson DLA / VIC &middot; Nsight</dd></div><div><dt>Services &amp; workflows</dt><dd>FastAPI &middot; Pydantic &middot; Temporal &middot; PostgreSQL &middot; pgvector &middot; Docker &middot; Linux &middot; Git</dd></div></dl></section>
-<section class="band section" id="contact"><div class="wrap"><p class="eyebrow">Next chapter</p><h2>Building vision systems<br>that work in the real world.</h2><p class="intro">I'm interested in computer vision, edge AI, inference optimization and AI systems engineering roles, including international opportunities.</p><div class="actions"><a class="button" href="mailto:tuhinacharjee91@gmail.com">Email Tuhin</a><a href="Tuhin_Acharjee_Resume.pdf" download>Download resume</a></div><div class="social"><a href="https://www.linkedin.com/in/tuhin-acharjee" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/tuhin-07" target="_blank" rel="noopener noreferrer">GitHub</a><span>Pune, India &middot; Open to relocation</span></div></div></section></main><footer class="wrap footer"><span>&copy; <span id="year">2026</span> Tuhin Acharjee</span><span>Computer vision &middot; Inference &middot; AI systems</span><a href="#main">Back to top</a></footer><script src="script.js" defer></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuhin Acharjee | Computer Vision &amp; AI Systems Engineer</title>
+<meta name="description" content="C++ and Python engineer building production vision systems, optimizing NVIDIA Jetson inference, and developing durable AI workflows.">
+<meta property="og:title" content="Tuhin Acharjee | Computer Vision &amp; AI Systems">
+<meta property="og:description" content="Production vision. Hardware-aware inference. AI systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuhin-07.github.io/">
+<meta name="theme-color" content="#101719">
+<link rel="canonical" href="https://tuhin-07.github.io/">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#main">TA <span>/ engineering</span>
+</a>
+<div class="nav-links">
+<a href="#work">Selected work</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+<a class="resume-link" href="Tuhin_Acharjee_Resume.pdf">Resume <small>PDF</small>
+</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Tuhin Acharjee &middot; Pune, India</p>
+<h1>Vision models.<br>Real hardware.<br>
+<em>Working systems.</em>
+</h1>
+<p class="intro">I'm a Computer Vision &amp; AI Systems Engineer. I build production vision pipelines, optimize inference on NVIDIA Jetson, and connect models to the systems that use them.</p>
+<div class="actions">
+<a class="button" href="#work">Explore my work</a>
+<a href="mailto:tuhinacharjee91@gmail.com">Get in touch</a>
+</div>
+<p class="note">C++ at Adagrad AI &middot; Python in industrial robotics<br>3.5+ years across vision and automation</p>
+</div>
+<aside class="system" aria-label="Conceptual Jetson execution architecture">
+<p class="eyebrow">Engineering focus / Jetson</p>
+<h2>A pipeline is<br>more than a model.</h2>
+<div class="node">
+<small>Video input</small>
+<strong>1080p camera streams</strong>
+</div>
+<div class="connector">
+</div>
+<div class="accelerators">
+<div>
+<strong>VIC</strong>
+<p>Supported image processing</p>
+</div>
+<div class="gpu">
+<strong>GPU</strong>
+<p>Prioritized inference &amp; graph reuse</p>
+</div>
+<div>
+<strong>DLA</strong>
+<p>Compatible ResNet inference</p>
+</div>
+</div>
+<div class="connector">
+</div>
+<div class="node">
+<small>Application output</small>
+<strong>Tracks, counts &amp; analytics events</strong>
+</div>
+<p class="note">Conceptual execution responsibilities, not a measured trace.</p>
+</aside>
+</section>
+<div class="wrap proof">
+<div>
+<strong>25 FPS</strong>
+<p>per camera &middot; 1080p input on Jetson</p>
+</div>
+<div>
+<strong>POC to production</strong>
+<p>PeopleTrack product ownership</p>
+</div>
+<div>
+<strong>Model to system</strong>
+<p>Training, inference &amp; integration</p>
+</div>
+</div>
+<section class="wrap section" id="work">
+<div class="section-head">
+<div>
+<p class="eyebrow">Selected engineering work</p>
+<h2>What I've built.<br>How it works.</h2>
+</div>
+<p>Implementation decisions, deployment constraints, and the systems around the models.</p>
+</div>
+<article class="case">
+<div class="meta">
+<span>Production &middot; Adagrad AI</span>
+<p>C++ / DeepStream / Jetson</p>
+</div>
+<div>
+<h3>PeopleTrack</h3>
+<p class="lead">From a new product concept to a client-approved POC and production deployment.</p>
+<p>I owned the vision implementation and collaborated with one frontend developer on the product interface. My production vision work includes people detection, tracking, entry/exit counting and analytics-event generation.</p>
+<div class="columns">
+<div>
+<h4>Ownership</h4>
+<p>Architecture, implementation, client demonstration and deployment.</p>
+</div>
+<div>
+<h4>Execution</h4>
+<p>Multi-stream inference optimized for real-time operation on Jetson.</p>
+</div>
+</div>
+<details>
+<summary>Engineering details</summary>
+<p>Adapted and combined tracking approaches for application requirements. Improved image acquisition in dark and overexposed conditions to provide more reliable downstream inputs.</p>
+</details>
+</div>
+</article>
+<article class="case">
+<div class="meta">
+<span>Production &middot; Adagrad AI</span>
+<p>C++ / TensorRT / CUDA APIs</p>
+</div>
+<div>
+<h3>Making concurrent inference work on Jetson</h3>
+<p class="lead">Prioritize the workload that needs to stay real-time, while coordinating other models on the same device.</p>
+<p>I modified NVIDIA DeepStream's <code>nvinfer</code> source to reuse CUDA Graphs and prioritize latency-sensitive inference. The optimized video analytics pipeline achieved 25 FPS per camera with 1080p input.</p>
+<div class="columns">
+<div>
+<h4>Use the right accelerator</h4>
+<p>Deployed ResNet models on DLA and moved supported image-processing operations to VIC to reduce GPU utilization.</p>
+</div>
+<div>
+<h4>Inspect the bottleneck</h4>
+<p>Used Nsight Systems and Nsight Compute to investigate execution overhead and pipeline behavior.</p>
+</div>
+</div>
+<details>
+<summary>Engineering details</summary>
+<p>Reworked secondary-model reinference conditions around application requirements. Graph reuse, inference prioritization and accelerator assignment address different parts of execution. The FPS figure is a per-camera pipeline result, not an individual model latency or a guarantee for every Jetson device.</p>
+</details>
+</div>
+</article>
+<article class="case">
+<div class="meta">
+<span>Production &middot; Rosa Technology</span>
+<p>Python / OpenCV / TensorFlow</p>
+</div>
+<div>
+<h3>Vision-guided robotic rebar testing</h3>
+<p class="lead">Connect visual inspection with robotic handling across an industrial test sequence.</p>
+<p>I developed CNN-based rebar localization, elongation measurement and breakage detection, integrating client-defined quality rules with Python vision software. I also programmed robotic-arm pick-and-place operations and automated rebar handling.</p>
+<details>
+<summary>Engineering details</summary>
+<p>The work joined perception and physical operation: locating rebar, measuring its behavior during testing, detecting breakage and coordinating handling across test sequences. The system automated a previously manual workflow.</p>
+</details>
+</div>
+</article>
+<article class="case">
+<div class="meta">
+<span class="accent">Independent project &middot; In development</span>
+<p>Python / FastAPI / Temporal</p>
+</div>
+<div>
+<h3>AI Engineering Platform</h3>
+<p class="lead">Separate what an agent executes, what a tool is allowed to do, and how the outcome is evaluated.</p>
+<p>I'm developing a self-hosted platform with typed contracts, durable DAG workflows, persisted execution budgets and signed tool grants. Retrieval and evaluation are explicit components of the system.</p>
+<div class="platform">
+<div>
+<h4>CaseFile</h4>
+<p>Workflow execution, bounded activities, idempotency and recovery.</p>
+</div>
+<div>
+<h4>Doorman</h4>
+<p>Scoped authorization and signed grants checked at tool dispatch.</p>
+</div>
+<div>
+<h4>GroundTruth</h4>
+<p>Execution traces, retrieval metrics and experiment comparisons.</p>
+</div>
+</div>
+<details>
+<summary>Implementation and current scope</summary>
+<p>Implemented Temporal orchestration, transactional-outbox dispatch, persisted usage reservations, deadlines and cancellation. Local retrieval uses embeddings and a cross-encoder; evaluation utilities include reciprocal-rank fusion, paired-bootstrap comparisons and threshold-based gates. This is an independent project under active development, not a fully operated production platform.</p>
+</details>
+<a class="repo" href="https://github.com/tuhin-07/AI-Engineering-Platform" target="_blank" rel="noopener noreferrer">Explore the repository</a>
+</div>
+</article>
+</section>
+<section class="band section">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow">Engineering practice</p>
+<h2>Train. Measure.<br>Integrate. Deploy.</h2>
+</div>
+<p>Model quality and runtime behavior have to make sense together.</p>
+</div>
+<div class="practice">
+<div>
+<h3>Model development</h3>
+<p>Trained and evaluated TinyViT, ResNet-50 and RF-DETR, balancing precision, recall, inference latency and computational requirements. Fine-tuned a Qwen-family vision-language model for fallen-object, fire and smoke detection.</p>
+</div>
+<div>
+<h3>Application intelligence</h3>
+<p>Built a custom vehicle-direction plugin to reduce wrong-direction false positives. Integrated MiVOLO-based age and gender estimation, and InsightFace embedding retrieval with FastAPI, PostgreSQL and pgvector.</p>
+</div>
+<div>
+<h3>Systems integration</h3>
+<p>Work across inference components, backend services and device constraints. Use profiling and application requirements to decide where and when work should execute.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="wrap section" id="experience">
+<p class="eyebrow">Experience</p>
+<h2>A foundation in<br>software and vision.</h2>
+<div class="job">
+<div>
+<h3>Computer Vision Engineer</h3>
+<p>Adagrad AI &middot; Pune, India</p>
+</div>
+<time>Nov 2025 - Present</time>
+<p>C++ vision systems, production video analytics, Jetson inference optimization, model development and product delivery.</p>
+</div>
+<div class="job">
+<div>
+<h3>Software Development Engineer</h3>
+<p>Rosa Technology &middot; Jamshedpur, India</p>
+</div>
+<time>Mar 2023 - Oct 2025</time>
+<p>Python-based industrial robotic vision, automated rebar testing, CNN inspection and robotic-arm integration.</p>
+</div>
+<div class="education">
+<p class="eyebrow">Education</p>
+<p>
+<strong>B.Tech in Computer Science and Engineering</strong>
+<br>RVS College of Engineering and Technology &middot; 2019-2023 &middot; CGPA 8.5/10</p>
+</div>
+</section>
+<section class="wrap toolkit">
+<p class="eyebrow">Technical toolkit</p>
+<h2>Tools behind the work.</h2>
+<dl>
+<div>
+<dt>Languages</dt>
+<dd>C++ &middot; Python</dd>
+</div>
+<div>
+<dt>Vision &amp; learning</dt>
+<dd>OpenCV &middot; PyTorch &middot; TensorFlow &middot; Hugging Face Transformers</dd>
+</div>
+<div>
+<dt>Edge &amp; inference</dt>
+<dd>DeepStream &middot; TensorRT &middot; CUDA APIs &amp; Graphs &middot; Jetson DLA / VIC &middot; Nsight</dd>
+</div>
+<div>
+<dt>Services &amp; workflows</dt>
+<dd>FastAPI &middot; Pydantic &middot; Temporal &middot; PostgreSQL &middot; pgvector &middot; Docker &middot; Linux &middot; Git</dd>
+</div>
+</dl>
+</section>
+<section class="band section" id="contact">
+<div class="wrap">
+<p class="eyebrow">Next chapter</p>
+<h2>Building vision systems<br>that work in the real world.</h2>
+<p class="intro">I'm interested in computer vision, edge AI, inference optimization and AI systems engineering roles, including international opportunities.</p>
+<div class="actions">
+<a class="button" href="mailto:tuhinacharjee91@gmail.com">Email Tuhin</a>
+<a href="Tuhin_Acharjee_Resume.pdf" download>Download resume</a>
+</div>
+<div class="social">
+<a href="https://www.linkedin.com/in/tuhin-acharjee" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://github.com/tuhin-07" target="_blank" rel="noopener noreferrer">GitHub</a>
+<span>Pune, India &middot; Open to relocation</span>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap footer">
+<span>&copy; <span id="year">2026</span> Tuhin Acharjee</span>
+<span>Computer vision &middot; Inference &middot; AI systems</span>
+<a href="#main">Back to top</a>
+</footer>
+<script src="script.js" defer>
+</script>
+</body>
+</html>
