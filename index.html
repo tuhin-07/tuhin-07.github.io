@@ -118,19 +118,20 @@
 </div>
 <details>
 <summary>Engineering details</summary>
-<p>Adapted and combined tracking approaches for application requirements. Improved image acquisition in dark and overexposed conditions to provide more reliable downstream inputs.</p>
+<p>Built a custom multi-object tracking solution by combining and adapting GeoTracker and SparseTrack for the application's tracking requirements. The tracker feeds downstream counting and event logic, so track continuity has to work with the rest of the video pipeline.</p>
+<p>Improved image acquisition for very dark and overexposed scenes, making image capture more reliable when lighting conditions vary and giving detection and tracking stages more usable inputs.</p>
 </details>
 </div>
 </article>
 <article class="case">
 <div class="meta">
 <span>Production &middot; Adagrad AI</span>
-<p>C++ / TensorRT / CUDA APIs</p>
+<p>C++ / DeepStream / TensorRT / CUDA Graphs</p>
 </div>
 <div>
 <h3>Making concurrent inference work on Jetson</h3>
 <p class="lead">Prioritize the workload that needs to stay real-time, while coordinating other models on the same device.</p>
-<p>I modified NVIDIA DeepStream's <code>nvinfer</code> source to reuse CUDA Graphs and prioritize latency-sensitive inference. The optimized video analytics pipeline achieved 25 FPS per camera with 1080p input.</p>
+<p>I changed NVIDIA DeepStream's <code>nvinfer</code> component to coordinate several models with different jobs on Jetson. I controlled CUDA Graph creation and reuse, then prioritized the inference pipeline whose timing was critical to the application. At 1080p, the deployed pipeline runs at 25 FPS per camera.</p>
 <div class="columns">
 <div>
 <h4>Use the right accelerator</h4>
@@ -143,7 +144,33 @@
 </div>
 <details>
 <summary>Engineering details</summary>
-<p>Reworked secondary-model reinference conditions around application requirements. Graph reuse, inference prioritization and accelerator assignment address different parts of execution. The FPS figure is a per-camera pipeline result, not an individual model latency or a guarantee for every Jetson device.</p>
+<p>Removed the existing 20% reinference threshold rule and made reinference decisions reflect the application's scheduling requirements. When multiple models compete for device resources, execution priority keeps the latency-critical pipeline running in real time; secondary work can yield so a missed real-time deadline does not cause the application to fail. Reusing CUDA Graphs limits graph proliferation while models share the device.</p>
+<p>For compatible workloads, I converted ResNet models for DLA execution and moved supported image-processing operations to VIC. Assigning work to these Jetson accelerators reduces work routed through the GPU and lowers CPU-to-GPU overhead in the affected stages. I used Nsight Systems and Nsight Compute to inspect execution behavior and locate bottlenecks. The 25 FPS figure is a per-camera pipeline result at 1080p, not an individual model latency.</p>
+</details>
+</div>
+</article>
+<article class="case">
+<div class="meta">
+<span>Production &middot; Adagrad AI</span>
+<p>C++ / Multi-object tracking / Video analytics</p>
+</div>
+<div>
+<h3>Tracking and motion context for video analytics</h3>
+<p class="lead">Build application-specific tracking and direction logic that turns detections into useful events.</p>
+<p>I combined and modified GeoTracker and SparseTrack into a custom tracker for the target video-analytics workflow. I also designed a vehicle-direction algorithm and integrated it as a custom plugin to distinguish correct-way from wrong-way movement.</p>
+<div class="columns">
+<div>
+<h4>Track across frames</h4>
+<p>Adapted multiple tracking approaches into one application-facing solution, supporting people and vehicle analytics downstream.</p>
+</div>
+<div>
+<h4>Use motion context</h4>
+<p>Added directional context to reduce false wrong-direction detections compared with relying on isolated detections alone.</p>
+</div>
+</div>
+<details>
+<summary>Engineering details</summary>
+<p>Tracking output is consumed by entry/exit counting and event generation. The vehicle plugin evaluates movement direction in context so the analytics can flag wrong-direction travel without treating every vehicle detection as an event.</p>
 </details>
 </div>
 </article>
@@ -155,10 +182,10 @@
 <div>
 <h3>Vision-guided robotic rebar testing</h3>
 <p class="lead">Connect visual inspection with robotic handling across an industrial test sequence.</p>
-<p>I developed CNN-based rebar localization, elongation measurement and breakage detection, integrating client-defined quality rules with Python vision software. I also programmed robotic-arm pick-and-place operations and automated rebar handling.</p>
+<p>I helped build an automated robotic rebar-testing system with Python, OpenCV and TensorFlow. I developed CNN-based rebar localization, elongation measurement and breakage detection, integrated client-defined quality rules, and programmed robotic-arm pick-and-place operations for autonomous rebar handling across test sequences.</p>
 <details>
 <summary>Engineering details</summary>
-<p>The work joined perception and physical operation: locating rebar, measuring its behavior during testing, detecting breakage and coordinating handling across test sequences. The system automated a previously manual workflow.</p>
+<p>The system connected visual inspection to physical operation: locating a rebar sample, handling it through the test sequence, measuring elongation, detecting breakage and applying the client's quality rules. This replaced manual steps in the testing workflow.</p>
 </details>
 </div>
 </article>
@@ -205,15 +232,16 @@
 <div class="practice">
 <div>
 <h3>Model development</h3>
-<p>Trained and evaluated TinyViT, ResNet-50 and RF-DETR, balancing precision, recall, inference latency and computational requirements. Fine-tuned a Qwen-family vision-language model for fallen-object, fire and smoke detection.</p>
+<p>Trained TinyViT, ResNet-50 and RF-DETR models and evaluated candidates against task quality and deployment constraints. I considered precision, recall, latency and compute cost when choosing what to deploy, rather than treating model accuracy as the only target.</p>
+<p>Fine-tuned a Qwen-family vision-language model with supervised fine-tuning for fallen-object, fire and smoke detection. I also integrated MiVOLO for age and gender estimation, including TensorRT-optimized inference in the Jetson pipeline.</p>
 </div>
 <div>
 <h3>Application intelligence</h3>
-<p>Built a custom vehicle-direction plugin to reduce wrong-direction false positives. Integrated MiVOLO-based age and gender estimation, and InsightFace embedding retrieval with FastAPI, PostgreSQL and pgvector.</p>
+<p>Implemented custom vehicle-direction logic to reduce false positives in wrong-way analytics. Built InsightFace embedding storage and nearest-neighbor retrieval with FastAPI, PostgreSQL and pgvector to connect face embeddings to an application service.</p>
 </div>
 <div>
 <h3>Systems integration</h3>
-<p>Work across inference components, backend services and device constraints. Use profiling and application requirements to decide where and when work should execute.</p>
+<p>Improved image acquisition in very dark and overexposed conditions to provide more consistent inputs to downstream vision. Profiled inference behavior and routed compatible work across Jetson GPU, DLA and VIC according to device support and pipeline needs.</p>
 </div>
 </div>
 </div>
