@@ -105,7 +105,7 @@
 <div>
 <h3>PeopleTrack</h3>
 <p class="lead">From a new product concept to a client-approved POC and production deployment.</p>
-<p>I owned the vision implementation and collaborated with one frontend developer on the product interface. My production vision work includes people detection, tracking, entry/exit counting and analytics-event generation.</p>
+<p>I took PeopleTrack from initial concept and architecture through a working proof of concept, presented it to a prospective client and secured approval. I then carried the product into production, owning the vision implementation and collaborating with one frontend developer on the interface. The deployed system combines people detection, tracking, entry/exit counting and analytics-event generation.</p>
 <div class="columns">
 <div>
 <h4>Ownership</h4>
@@ -113,7 +113,7 @@
 </div>
 <div>
 <h4>Execution</h4>
-<p>Multi-stream inference optimized for real-time operation on Jetson.</p>
+<p>Two-camera Jetson edge deployment, with 1080p input and 25 FPS per camera.</p>
 </div>
 </div>
 <details>
@@ -135,7 +135,7 @@
 <div class="columns">
 <div>
 <h4>Use the right accelerator</h4>
-<p>Deployed ResNet models on DLA and moved supported image-processing operations to VIC to reduce GPU utilization.</p>
+<p>Moved compatible ResNet inference to DLA and supported image-processing operations to VIC. Approximately 15% of the workload was offloaded from the GPU to DLA in the described deployment.</p>
 </div>
 <div>
 <h4>Inspect the bottleneck</h4>
@@ -146,6 +146,7 @@
 <summary>Engineering details</summary>
 <p>Removed the existing 20% reinference threshold rule and made reinference decisions reflect the application's scheduling requirements. When multiple models compete for device resources, execution priority keeps the latency-critical pipeline running in real time; secondary work can yield so a missed real-time deadline does not cause the application to fail. Reusing CUDA Graphs limits graph proliferation while models share the device.</p>
 <p>For compatible workloads, I converted ResNet models for DLA execution and moved supported image-processing operations to VIC. Assigning work to these Jetson accelerators reduces work routed through the GPU and lowers CPU-to-GPU overhead in the affected stages. I used Nsight Systems and Nsight Compute to inspect execution behavior and locate bottlenecks. The 25 FPS figure is a per-camera pipeline result at 1080p, not an individual model latency.</p>
+<p>In the reported deployment, DLA handled approximately 15% of the workload previously assigned to the GPU. Profiling helped identify execution and transfer overhead so image-processing work could be moved to suitable hardware blocks.</p>
 </details>
 </div>
 </article>
@@ -185,7 +186,7 @@
 <p>I helped build an automated robotic rebar-testing system with Python, OpenCV and TensorFlow. I developed CNN-based rebar localization, elongation measurement and breakage detection, integrated client-defined quality rules, and programmed robotic-arm pick-and-place operations for autonomous rebar handling across test sequences.</p>
 <details>
 <summary>Engineering details</summary>
-<p>The system connected visual inspection to physical operation: locating a rebar sample, handling it through the test sequence, measuring elongation, detecting breakage and applying the client's quality rules. This replaced manual steps in the testing workflow.</p>
+<p>The system connected visual inspection to physical operation: locating a rebar sample, handling it through the test sequence, measuring elongation, detecting breakage and applying the client's quality rules. The project reported a 60% operational-efficiency improvement over the manual workflow.</p>
 </details>
 </div>
 </article>
@@ -214,7 +215,7 @@
 </div>
 <details>
 <summary>Implementation and current scope</summary>
-<p>Implemented Temporal orchestration, transactional-outbox dispatch, persisted usage reservations, deadlines and cancellation. Local retrieval uses embeddings and a cross-encoder; evaluation utilities include reciprocal-rank fusion, paired-bootstrap comparisons and threshold-based gates. This is an independent project under active development, not a fully operated production platform.</p>
+<p>The platform uses Pydantic contracts, bounded-concurrency DAG execution, persisted budgets, deadlines, cancellation and idempotent dispatch through a transactional outbox. Tool authorization uses default-deny policy checks and HMAC-signed grants validated at dispatch. Execution traces persist for review. Retrieval includes embeddings, a cross-encoder and reciprocal-rank fusion; evaluation includes retrieval metrics, paired-bootstrap experiment comparisons and threshold-based release gates. This is an independent project under active development, not a fully operated production platform.</p>
 </details>
 <a class="repo" href="https://github.com/tuhin-07/AI-Engineering-Platform" target="_blank" rel="noopener noreferrer">Explore the repository</a>
 </div>
@@ -233,11 +234,11 @@
 <div>
 <h3>Model development</h3>
 <p>Trained TinyViT, ResNet-50 and RF-DETR models and evaluated candidates against task quality and deployment constraints. I considered precision, recall, latency and compute cost when choosing what to deploy, rather than treating model accuracy as the only target.</p>
-<p>Fine-tuned a Qwen-family vision-language model with supervised fine-tuning for fallen-object, fire and smoke detection. I also integrated MiVOLO for age and gender estimation, including TensorRT-optimized inference in the Jetson pipeline.</p>
+<p>Fine-tuned a Qwen-family vision-language model with supervised fine-tuning for fallen-object, fire and smoke detection. Integrated MiVOLO for age and gender estimation with TensorRT-optimized inference; the reported evaluation accuracy was 96%.</p>
 </div>
 <div>
 <h3>Application intelligence</h3>
-<p>Implemented custom vehicle-direction logic to reduce false positives in wrong-way analytics. Built InsightFace embedding storage and nearest-neighbor retrieval with FastAPI, PostgreSQL and pgvector to connect face embeddings to an application service.</p>
+<p>Implemented custom vehicle-direction logic to reduce false positives in wrong-way analytics. Built InsightFace embedding storage and nearest-neighbor retrieval with FastAPI, PostgreSQL and pgvector. The reported face-search latency fell from 19 ms to 10 ms (47%) in the tested setup.</p>
 </div>
 <div>
 <h3>Systems integration</h3>
